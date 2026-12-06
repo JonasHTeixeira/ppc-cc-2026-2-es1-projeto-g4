@@ -16,6 +16,11 @@ O Product Backlog contém as dez funcionalidades iniciais, as necessidades atend
 
 Antes de implementar uma funcionalidade, a equipe deverá detalhar seus critérios de aceitação e os cenários de teste correspondentes. O backlog original do TaskEasy fornece critérios iniciais para cadastro, autenticação e gerenciamento de tarefas; a consolidação está refletida no documento de Product Backlog deste repositório.
 
+As histórias de usuário (HU-001 a HU-031), seus critérios de aceitação em Gherkin, estimativas, dependências e wireframes estão em:
+
+- `/docs/02_refinamento/01_product_backlog_refinado.md`
+- `/docs/02_refinamento/img/`
+
 ## 3. Planejamento Técnico
 
 Consulte `/docs/plan.md`. A stack e os detalhes arquiteturais ainda precisam ser definidos pela equipe.
