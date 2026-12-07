@@ -31,15 +31,6 @@ Foco na descoberta do produto e na elaboração do Product Backlog inicial.
 - [`/docs/01_descoberta/03_product_backlog.md`](./docs/01_descoberta/03_product_backlog.md)
 - [`/docs/01_descoberta/99_video_etapa_1.md`](./docs/01_descoberta/99_video_etapa_1.md)
 
-### 2. Etapa 2: Refinamento do Backlog
-
-Desdobramento das funcionalidades em histórias de usuário (Connextra), critérios de aceitação em BDD (Gherkin), estimativas em Planning Poker, validação INVEST e wireframes de baixa fidelidade.
-
-#### Artefatos
-
-- [`/docs/02_refinamento/01_product_backlog_refinado.md`](./docs/02_refinamento/01_product_backlog_refinado.md)
-- [`/docs/02_refinamento/img/`](./docs/02_refinamento/img/) — wireframes das funcionalidades FN-01 a FN-10
-
 ## Escopo inicial
 
 A proposta inicial contempla cadastro e acesso à conta, criação e consulta de tarefas, definição de vencimento, edição, exclusão, conclusão, filtros por situação, ordenação por prazo e contadores de tarefas pendentes e concluídas.
@@ -49,3 +40,13 @@ Não fazem parte do escopo inicial compartilhamento de tarefas, notificações, 
 ## Licença
 
 Este projeto utiliza a licença MIT. Consulte [`LICENSE.md`](./LICENSE.md) para mais detalhes.
+
+### 2. Etapa 2: Refinamento do Produto
+
+Foco no detalhamento das funcionalidades do MVP em histórias de usuário, critérios de aceitação BDD/Gherkin e wireframes de baixa fidelidade.
+
+#### Artefatos
+
+- [`/docs/02_refinamento/01_product_backlog_refinado.md`](./docs/02_refinamento/01_product_backlog_refinado.md)
+- [`/docs/02_refinamento/img/`](./docs/02_refinamento/img/)
+
