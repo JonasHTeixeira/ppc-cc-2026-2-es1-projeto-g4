@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor M as Marina (Estudante)
+    participant UI as :TelaNovaTarefa
+    participant S as s:Sessao
+    participant L as lista:ListaDeTarefas
+
+    M->>UI: informarDados(titulo, descricao, vencimento)
+    M->>UI: confirmarCadastro()
+    UI->>S: obterListaDoUsuario()
+    S-->>UI: lista (somente do usuário autenticado)
+    UI->>L: cadastrarTarefa(titulo, descricao, vencimento)
+    create participant T as t:Tarefa
+    L->>T: «create»(titulo, descricao, vencimento)
+    Note over T: situacao = PENDENTE
+    L->>T: validar()
+    T-->>L: valida : Boolean
+
+    alt valida == true
+        L->>L: adicionar(t)
+        L-->>UI: t
+        UI-->>M: "Tarefa salva" e retorno à lista (t aparece como pendente)
+    else título vazio ou só com espaços
+        destroy T
+        L-xT: descartar
+        L-->>UI: erro: título obrigatório
+        UI-->>M: "O título é obrigatório" (nada é salvo)
+    end

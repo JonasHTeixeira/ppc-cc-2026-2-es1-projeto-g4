@@ -1,0 +1,28 @@
+sequenceDiagram
+    autonumber
+    actor P as Pedro (Trabalhador)
+    participant UI as :TelaAcesso
+    participant A as :ServicoAutenticacao
+    participant U as u:Usuario
+
+    P->>UI: entrar(email, senha)
+    UI->>A: autenticar(email, senha)
+    A->>A: u = buscarPorEmail(email)
+
+    opt conta encontrada
+        A->>U: verificarSenha(senha)
+        Note over U: compara com o hash (RNF.5)
+        U-->>A: confere : Boolean
+    end
+
+    alt conta encontrada e confere == true
+        create participant S as s:Sessao
+        A->>S: «create»(u)
+        A-->>UI: s
+        UI->>S: obterListaDoUsuario()
+        S-->>UI: lista do usuário (RNF.6)
+        UI-->>P: abre a área de tarefas
+    else conta inexistente ou senha incorreta
+        A-->>UI: falha de autenticação
+        UI-->>P: "E-mail ou senha inválidos" (sem revelar qual dado falhou)
+    end

@@ -1,0 +1,67 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    direction LR
+
+    class ServicoAutenticacao {
+        +cadastrarConta(nome, email, senha) Usuario
+        +autenticar(email, senha) Sessao
+        +encerrarSessao(sessao) void
+        -buscarPorEmail(email) Usuario
+    }
+
+    class Usuario {
+        -nome : String
+        -email : String
+        -senhaHash : String
+        -dataCadastro : Data
+        +validarEmail() Boolean
+        +validarSenha(senha) Boolean
+        +verificarSenha(senha) Boolean
+    }
+
+    class Sessao {
+        -inicio : DataHora
+        -ativa : Boolean
+        +obterListaDoUsuario() ListaDeTarefas
+        +estaAtiva() Boolean
+        +encerrar() void
+    }
+
+    class ListaDeTarefas {
+        +cadastrarTarefa(titulo, descricao, vencimento) Tarefa
+        +listar() Tarefa[*]
+        +excluir(tarefa) void
+        -adicionar(tarefa) void
+        +filtrarPorSituacao(situacao) Tarefa[*]
+        +ordenarPorVencimento() Tarefa[*]
+        +contarPorSituacao(situacao) Inteiro
+    }
+
+    class Tarefa {
+        -titulo : String
+        -descricao : String [0..1]
+        -dataVencimento : Data [0..1]
+        -situacao : SituacaoTarefa
+        -dataCriacao : DataHora
+        +validar() Boolean
+        +editar(titulo, descricao, vencimento) void
+        +concluir() void
+        +reabrir() void
+        +possuiVencimento() Boolean
+    }
+
+    class SituacaoTarefa {
+        <<enumeration>>
+        PENDENTE
+        CONCLUIDA
+    }
+
+    ServicoAutenticacao "1" -- "0..*" Usuario : gerencia contas
+    ServicoAutenticacao "1" --> "0..*" Sessao : abre e encerra
+    Sessao "0..*" --> "1" Usuario : autentica
+    ListaDeTarefas "1" <-- "1" Usuario : possui
+    ListaDeTarefas "1" *-- "0..*" Tarefa : contém
+    Tarefa "0..*" --> "1" SituacaoTarefa : está em
